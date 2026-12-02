@@ -8,10 +8,10 @@ In Xcode: **File > Add Package Dependencies…** and enter:
 
     https://github.com/BarrierBreak/A11yLinter-iOS-SPM
 
-Pick version `1.0.3` or later, then add **A11yInspectXCodeLinterPlugin** under
-your app target's **Build Phases > Run Build Tool Plug-ins**.
+**App project (.xcodeproj):** Pick version `1.0.3` or later, then add
+**A11yInspectXCodeLinterPlugin** under your app target's **Build Phases > Run Build Tool Plug-ins**.
 
-For Swift packages:
+**Swift package (Package.swift):**
 
 ```swift
 dependencies: [
@@ -25,17 +25,32 @@ targets: [
 ]
 ```
 
+**Both:** if your app also uses your own local Swift packages, do both: add the plugin to the
+app target in Xcode, and to each local package's targets in its `Package.swift`.
+
 ## Activate your license
 
-1. Copy your API key from the A11yInspect portal into `.a11ylint.json` in your project root:
+1. Create a new file named `.a11ylint.json` in your project root (the folder that contains
+   your `.xcodeproj` or `Package.swift`). This file is not created for you. Then copy your
+   API key from the A11yInspect portal into it:
 
    ```json
    { "licenseKey": "<your API key>" }
    ```
 
+   If the file already exists (for example, because you configured rules in it), add the
+   `licenseKey` entry to the existing JSON object instead of creating a second file.
+
+   **Tip:** Files whose names start with a dot are hidden in Finder by default. Press
+   **Cmd+Shift+.** to show them, or create the file from Terminal:
+   `touch .a11ylint.json`.
+
 2. Activate it once (needs internet):
-   - **Xcode:** right-click your project in the navigator and choose **Activate A11yInspect License**.
-   - **Terminal:** `swift package --allow-network-connections all:443 --allow-writing-to-package-directory a11ylint-activate`
+   - **Xcode (app project or Swift package):** right-click your project in the navigator and
+     choose **A11yInspectActivateLicense**.
+   - **Terminal (Swift package only):** run this from the folder that contains `Package.swift`:
+     `swift package --allow-network-connections all:443 --allow-writing-to-package-directory a11ylint-activate`.
+     This command doesn't work for an app project without a `Package.swift`; use Xcode instead.
 
    This creates `.a11ylint-activation.json` next to `.a11ylint.json`. Run it again after
    renewing your subscription or changing the key.
