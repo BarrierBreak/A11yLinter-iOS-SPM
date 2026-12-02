@@ -8,14 +8,14 @@ In Xcode: **File > Add Package Dependencies…** and enter:
 
     https://github.com/BarrierBreak/A11yLinter-iOS-SPM
 
-**App project (.xcodeproj):** Pick version `1.0.4` or later, then add
+**App project (.xcodeproj):** Pick version `1.0.5` or later, then add
 **A11yInspectXCodeLinterPlugin** under your app target's **Build Phases > Run Build Tool Plug-ins**.
 
 **Swift package (Package.swift):**
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM", from: "1.0.4")
+    .package(url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM", from: "1.0.5")
 ],
 targets: [
     .target(
@@ -59,20 +59,16 @@ app target in Xcode, and to each local package's targets in its `Package.swift`.
 
 ## Disable a rule in code
 
-If you've checked a warning and the code is accessible, silence that rule with a comment
-above the view or statement:
+If you've checked a warning and the code is accessible, add a comment at the end of the
+line Xcode points to:
 
 ```swift
-// a11ylint:disable:next touch_target_size - row is 44pt tall
-Image("hero").frame(width: 20, height: 20)
+Image("hero").frame(width: 20, height: 20) // a11ylint:disable:this
 ```
 
-- `// a11ylint:disable:next <rule>`: the next view or statement, including its modifiers.
-- `// a11ylint:disable:this <rule>`: the same line.
-- `// a11ylint:disable <rule>` ... `// a11ylint:enable <rule>`: every line in between.
+That hides every warning on that line. To hide only one rule, add the ID Xcode shows in
+parentheses at the end of the warning: `// a11ylint:disable:this touch_target_size`.
 
-The rule name is shown in parentheses at the end of each warning in Xcode. List several rules
-separated by spaces, or use `all`. Text after ` - ` is a reason and is ignored.
-
-The linter warns if a comment names a rule that doesn't exist or no longer hides any warning,
-so you can fix typos and remove outdated comments.
+Use `// a11ylint:disable:next` on the line above to cover the whole next view, including its
+modifiers. The linter warns if a comment names a rule that doesn't exist or no longer hides
+any warning.
