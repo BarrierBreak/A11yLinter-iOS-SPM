@@ -8,14 +8,14 @@ In Xcode: **File > Add Package Dependencies…** and enter:
 
     https://github.com/BarrierBreak/A11yLinter-iOS-SPM
 
-**App project (.xcodeproj):** Pick version `1.0.3` or later, then add
+**App project (.xcodeproj):** Pick version `1.0.4` or later, then add
 **A11yInspectXCodeLinterPlugin** under your app target's **Build Phases > Run Build Tool Plug-ins**.
 
 **Swift package (Package.swift):**
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM", from: "1.0.3")
+    .package(url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM", from: "1.0.4")
 ],
 targets: [
     .target(
@@ -56,3 +56,23 @@ app target in Xcode, and to each local package's targets in its `Package.swift`.
    renewing your subscription or changing the key.
 
 3. Build. Until the key is activated, the linter shows a warning and reports nothing.
+
+## Disable a rule in code
+
+If you've checked a warning and the code is accessible, silence that rule with a comment
+above the view or statement:
+
+```swift
+// a11ylint:disable:next touch_target_size - row is 44pt tall
+Image("hero").frame(width: 20, height: 20)
+```
+
+- `// a11ylint:disable:next <rule>`: the next view or statement, including its modifiers.
+- `// a11ylint:disable:this <rule>`: the same line.
+- `// a11ylint:disable <rule>` ... `// a11ylint:enable <rule>`: every line in between.
+
+The rule name is shown in parentheses at the end of each warning in Xcode. List several rules
+separated by spaces, or use `all`. Text after ` - ` is a reason and is ignored.
+
+The linter warns if a comment names a rule that doesn't exist or no longer hides any warning,
+so you can fix typos and remove outdated comments.

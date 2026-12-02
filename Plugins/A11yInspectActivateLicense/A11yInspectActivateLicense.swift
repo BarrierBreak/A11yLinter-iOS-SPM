@@ -6,7 +6,7 @@ import Foundation
 /// the result as `.a11ylint-activation.json` for builds to use.
 ///
 ///   SwiftPM: swift package --allow-network-connections all:443 --allow-writing-to-package-directory a11ylint-activate
-///   Xcode:   right-click the project > Activate A11yInspect License
+///   Xcode:   right-click the project > A11yInspectActivateLicense
 @main
 struct A11yInspectActivateLicense: CommandPlugin {
     func performCommand(context: PluginContext, arguments: [String]) async throws {
