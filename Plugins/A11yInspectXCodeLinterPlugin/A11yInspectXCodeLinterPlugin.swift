@@ -51,10 +51,10 @@ struct A11yInspectXCodeLinterPlugin: BuildToolPlugin {
         return [name: value]
     }
 
-    /// `.a11ylint.json` and the saved activation, so the lint reruns after the
-    /// key changes or the license is activated.
+    /// `.a11ylint.json`, the saved activation and the saved guideline ruleset, so
+    /// the lint reruns after the key or guideline changes or activation is rerun.
     fileprivate func licenseInputFiles(in directory: URL) -> [URL] {
-        [".a11ylint.json", ".a11ylint-activation.json"]
+        [".a11ylint.json", ".a11ylint-activation.json", ".a11ylint-ruleset.json"]
             .map { directory.appending(path: $0) }
             .filter { FileManager.default.fileExists(atPath: $0.path) }
     }

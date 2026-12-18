@@ -8,14 +8,14 @@ In Xcode: **File > Add Package Dependencies…** and enter:
 
     https://github.com/BarrierBreak/A11yLinter-iOS-SPM
 
-**App project (.xcodeproj):** Pick version `1.0.6` or later, then add
+**App project (.xcodeproj):** Pick version `1.0.7` or later, then add
 **A11yInspectXCodeLinterPlugin** under your app target's **Build Phases > Run Build Tool Plug-ins**.
 
 **Swift package (Package.swift):**
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM", from: "1.0.6")
+    .package(url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM", from: "1.0.7")
 ],
 targets: [
     .target(
@@ -52,10 +52,55 @@ app target in Xcode, and to each local package's targets in its `Package.swift`.
      `swift package --allow-network-connections all:443 --allow-writing-to-package-directory a11ylint-activate`.
      This command doesn't work for an app project without a `Package.swift`; use Xcode instead.
 
-   This creates `.a11ylint-activation.json` next to `.a11ylint.json`. Run it again after
-   renewing your subscription or changing the key.
+   This creates `.a11ylint-activation.json` and `.a11ylint-ruleset.json` next to
+   `.a11ylint.json`, and prints the guidelines you can choose from. Run it again after
+   renewing your subscription, changing the key, or changing the guideline, and from time to
+   time to pick up updated issue details from your A11yInspect account.
 
 3. Build. Until the key is activated, the linter shows a warning and reports nothing.
+
+## Choose a guideline
+
+The linter checks your code against one accessibility guideline, for example WCAG 2.2 AA
+or Section 508. If you don't choose one, it uses the default from your A11yInspect account,
+and the build log says which one:
+
+```
+A11yInspect: checking against WCAG 2.2 AA (the default; set "standard" in .a11ylint.json to change it).
+```
+
+To choose another, add its name to `.a11ylint.json`, then activate again (step 2 above):
+
+```json
+{ "licenseKey": "<your API key>", "standard": "WCAG 2.1 AA" }
+```
+
+Activation prints every guideline available to you:
+
+```
+Guidelines. To choose one, add it to .a11ylint.json, e.g. "standard": "WCAG 2.2 AA"
+  WCAG 2.2 AA   id 50  (default, selected)
+  WCAG 2.2 A    id 49
+  WCAG 2.1 AA   id 48
+  Section 508   id 51
+```
+
+Names ignore upper/lower case and spaces, so `"wcag 2.1 aa"` works too. You can use the ID
+instead: `"standardId": 48`. If the name doesn't match any guideline, the build shows a
+warning listing the valid names and reports no guideline issues until you fix it.
+
+When new guidelines are added to your account, the build log mentions them for two weeks
+after the linter first sees them (activate again to refresh the list), and activation marks
+them `(new)`.
+
+## What an issue looks like
+
+Only issues that belong to your guideline are reported. Each shows the issue, its severity,
+the success criterion and level, and a recommendation when there is one:
+
+```
+Insufficient color contrast for standard text (Major) (1.4.3 AA). Recommendation: For standard text, use foreground/background color combinations that have a minimum contrast ratio of 4.5:1.
+```
 
 ## Disable a rule in code
 
@@ -66,9 +111,8 @@ line Xcode points to:
 Image("hero").frame(width: 20, height: 20) // a11ylint:disable:this
 ```
 
-That hides every warning on that line. To hide only one rule, add the ID Xcode shows in
-parentheses at the end of the warning: `// a11ylint:disable:this touch_target_size`.
+That hides every warning on that line.
 
 Use `// a11ylint:disable:next` on the line above to cover the whole next view, including its
-modifiers. The linter warns if a comment names a rule that doesn't exist or no longer hides
-any warning.
+modifiers. Add a reason after ` - ` if you like: `// a11ylint:disable:this - decorative`.
+The linter warns if a comment no longer hides any warning.
