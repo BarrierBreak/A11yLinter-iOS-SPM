@@ -8,14 +8,14 @@ In Xcode: **File > Add Package Dependencies…** and enter:
 
     https://github.com/BarrierBreak/A11yLinter-iOS-SPM
 
-**App project (.xcodeproj):** Pick version `1.0.7` or later, then add
+**App project (.xcodeproj):** Pick version `1.0.8` or later, then add
 **A11yInspectXCodeLinterPlugin** under your app target's **Build Phases > Run Build Tool Plug-ins**.
 
 **Swift package (Package.swift):**
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM", from: "1.0.7")
+    .package(url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM", from: "1.0.8")
 ],
 targets: [
     .target(
@@ -69,25 +69,31 @@ and the build log says which one:
 A11yInspect: checking against WCAG 2.2 AA (the default; set "standard" in .a11ylint.json to change it).
 ```
 
-To choose another, add its name to `.a11ylint.json`, then activate again (step 2 above):
+To choose another, add its full name or its ID to `.a11ylint.json`, then activate again
+(step 2 above). These both choose WCAG 2.2 A:
 
 ```json
-{ "licenseKey": "<your API key>", "standard": "WCAG 2.1 AA" }
+{ "licenseKey": "<your API key>", "standard": "WCAG 2.2 A" }
+```
+
+```json
+{ "licenseKey": "<your API key>", "standard": 49 }
 ```
 
 Activation prints every guideline available to you:
 
 ```
-Guidelines. To choose one, add it to .a11ylint.json, e.g. "standard": "WCAG 2.2 AA"
+Guidelines. To choose one, add its name or ID to .a11ylint.json, e.g. "standard": "WCAG 2.2 AA" or "standard": 50
   WCAG 2.2 AA   id 50  (default, selected)
   WCAG 2.2 A    id 49
   WCAG 2.1 AA   id 48
   Section 508   id 51
 ```
 
-Names ignore upper/lower case and spaces, so `"wcag 2.1 aa"` works too. You can use the ID
-instead: `"standardId": 48`. If the name doesn't match any guideline, the build shows a
-warning listing the valid names and reports no guideline issues until you fix it.
+The ID can be a number (`49`) or text (`"49"`). Names ignore upper/lower case, spaces,
+`-` and `_`, so `"wcag 2.2 a"` works too. If the value doesn't match any guideline, the
+build shows a warning listing the valid names and IDs and reports no guideline issues until
+you fix it.
 
 When new guidelines are added to your account, the build log mentions them for two weeks
 after the linter first sees them (activate again to refresh the list), and activation marks
