@@ -44,11 +44,14 @@ struct A11yInspectXCodeLinterPlugin: BuildToolPlugin {
         ]
     }
 
-    /// Forwards the API key env var (e.g. set in CI) to the sandboxed runner.
+    /// Forwards the API key and backend env vars (e.g. set in CI) to the sandboxed runner.
     fileprivate func licenseEnvironment() -> [String: String] {
-        let name = "A11YLINT_LICENSE_KEY"
-        guard let value = ProcessInfo.processInfo.environment[name] else { return [:] }
-        return [name: value]
+        let names = ["A11YLINT_LICENSE_KEY", "A11YLINT_ENVIRONMENT"]
+        var forwarded: [String: String] = [:]
+        for name in names {
+            if let value = ProcessInfo.processInfo.environment[name] { forwarded[name] = value }
+        }
+        return forwarded
     }
 
     /// `.a11ylint.json`, the saved activation and the saved guideline ruleset, so

@@ -8,14 +8,14 @@ In Xcode: **File > Add Package Dependencies…** and enter:
 
     https://github.com/BarrierBreak/A11yLinter-iOS-SPM
 
-**App project (.xcodeproj):** Pick version `1.0.8` or later, then add
+**App project (.xcodeproj):** Pick version `1.0.9` or later, then add
 **A11yInspectXCodeLinterPlugin** under your app target's **Build Phases > Run Build Tool Plug-ins**.
 
 **Swift package (Package.swift):**
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM", from: "1.0.8")
+    .package(url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM", from: "1.0.9")
 ],
 targets: [
     .target(
@@ -98,6 +98,21 @@ you fix it.
 When new guidelines are added to your account, the build log mentions them for two weeks
 after the linter first sees them (activate again to refresh the list), and activation marks
 them `(new)`.
+
+## Choose a backend environment
+
+The linter uses the A11yInspect development backend unless you say otherwise. To use the
+UAT or production backend, add `environment` to `.a11ylint.json`, then activate again
+(step 2 above):
+
+```json
+{ "licenseKey": "<your API key>", "environment": "uat" }
+```
+
+Use `"dev"` (the default), `"uat"` or `"prod"`. The `A11YLINT_ENVIRONMENT`
+environment variable, for example in CI, wins over the file. Activation is saved per
+environment, so activate again after switching. Builds that don't use the default backend
+say which one they use in the build log.
 
 ## What an issue looks like
 
