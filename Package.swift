@@ -20,8 +20,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "A11yInspectXCodeLinterRunnerBinary",
-            url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM/releases/download/1.2.1/A11yInspectXCodeLinterRunner.artifactbundle.zip",
-            checksum: "c896a5c1f6d72bd05cd77f043d0a492a5657036c57066cc61adb5bb1035b51e2"
+            url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM/releases/download/1.2.2/A11yInspectXCodeLinterRunner.artifactbundle.zip",
+            checksum: "06ec41ee1cb9ca4151d42c66e30f96b1c85a90acbf49d699df24285fa5f33d05"
         ),
         .plugin(
             name: "A11yInspectXCodeLinterPlugin",
