@@ -8,14 +8,14 @@ In Xcode: **File > Add Package Dependencies…** and enter:
 
     https://github.com/BarrierBreak/A11yLinter-iOS-SPM
 
-**App project (.xcodeproj):** Pick version `1.2.2` or later, then add
+**App project (.xcodeproj):** Pick version `1.2.3` or later, then add
 **A11yInspectXCodeLinterPlugin** under your app target's **Build Phases > Run Build Tool Plug-ins**.
 
 **Swift package (Package.swift):**
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM", from: "1.2.2")
+    .package(url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM", from: "1.2.3")
 ],
 targets: [
     .target(
