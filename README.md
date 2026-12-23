@@ -8,14 +8,14 @@ In Xcode: **File > Add Package Dependencies…** and enter:
 
     https://github.com/BarrierBreak/A11yLinter-iOS-SPM
 
-**App project (.xcodeproj):** Pick version `1.2.5` or later, then add
+**App project (.xcodeproj):** Pick version `1.2.6` or later, then add
 **A11yInspectXCodeLinterPlugin** under your app target's **Build Phases > Run Build Tool Plug-ins**.
 
 **Swift package (Package.swift):**
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM", from: "1.2.5")
+    .package(url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM", from: "1.2.6")
 ],
 targets: [
     .target(
@@ -58,6 +58,32 @@ app target in Xcode, and to each local package's targets in its `Package.swift`.
    time to pick up updated issue details from your A11yInspect account.
 
 3. Build. Until the key is activated, the linter shows a warning and reports nothing.
+
+## Stop the linter when a key is revoked
+
+Xcode blocks internet access for build plugins, so a build uses the answer saved at
+activation. Add a license check that Xcode runs before each build. If your key is revoked,
+the linter then stops on the next build.
+
+Do this once for each scheme in an app project:
+
+1. In Xcode, choose **Product > Scheme > Edit Scheme**.
+2. Expand **Build** and select **Pre-actions**.
+3. Select the **Add** button (+), then choose **New Run Script Action**.
+4. Set **Provide build settings from** to your app target.
+5. Paste this script:
+
+```sh
+RUNNER="$(find "${BUILD_DIR%%/Build/*}/SourcePackages/artifacts" -type f -name A11yInspectXCodeLinterRunner 2>/dev/null | head -n 1)"
+if [ -x "$RUNNER" ]; then "$RUNNER" check-license --package-path "$PROJECT_DIR"; fi
+exit 0
+```
+
+6. Select **Shared** in the scheme editor, then commit the scheme so that your team gets the check.
+
+Your app still builds when the key is revoked. The linter shows a warning and reports no
+issues. If the check can't reach the server, the linter uses the last saved answer. If you
+renew the same key, the check turns the linter back on.
 
 ## Choose a guideline
 
