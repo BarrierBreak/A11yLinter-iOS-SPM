@@ -3,7 +3,8 @@ import Foundation
 
 /// One-time license activation. Build plugins run without network access, so
 /// this command checks the API key in `.a11ylint.json` with the server and saves
-/// the result as `.a11ylint-activation.json` for builds to use.
+/// the result as `.a11ylint-activation.json` for builds to use. In an app project it
+/// also adds a pre-action to the Xcode schemes that rechecks the key before each build.
 ///
 ///   SwiftPM: swift package --allow-network-connections all:443 --allow-writing-to-package-directory a11ylint-activate
 ///   Xcode:   right-click the project > A11yInspectActivateLicense

@@ -20,8 +20,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "A11yInspectXCodeLinterRunnerBinary",
-            url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM/releases/download/1.2.6/A11yInspectXCodeLinterRunner.artifactbundle.zip",
-            checksum: "35a3b01fca1c0434ae1cf52f1a46911df0a8145ee3d52209b6a57180f66af215"
+            url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM/releases/download/1.2.7/A11yInspectXCodeLinterRunner.artifactbundle.zip",
+            checksum: "097c61fa00b6891df2dd91e7f304e7eac710d0955b32f109a532fc82e837725b"
         ),
         .plugin(
             name: "A11yInspectXCodeLinterPlugin",
@@ -41,7 +41,7 @@ let package = Package(
                         reason: "Checks your A11yInspect API key and loads your guideline's rules"
                     ),
                     .writeToPackageDirectory(
-                        reason: "Saves the license activation and guideline rules next to .a11ylint.json"
+                        reason: "Saves the license activation and guideline rules next to .a11ylint.json, and adds a license check to your Xcode schemes"
                     )
                 ]
             ),

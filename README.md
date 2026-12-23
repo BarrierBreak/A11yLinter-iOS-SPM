@@ -8,14 +8,14 @@ In Xcode: **File > Add Package Dependencies…** and enter:
 
     https://github.com/BarrierBreak/A11yLinter-iOS-SPM
 
-**App project (.xcodeproj):** Pick version `1.2.6` or later, then add
+**App project (.xcodeproj):** Pick version `1.2.7` or later, then add
 **A11yInspectXCodeLinterPlugin** under your app target's **Build Phases > Run Build Tool Plug-ins**.
 
 **Swift package (Package.swift):**
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM", from: "1.2.6")
+    .package(url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM", from: "1.2.7")
 ],
 targets: [
     .target(
@@ -61,11 +61,20 @@ app target in Xcode, and to each local package's targets in its `Package.swift`.
 
 ## Stop the linter when a key is revoked
 
-Xcode blocks internet access for build plugins, so a build uses the answer saved at
-activation. Add a license check that Xcode runs before each build. If your key is revoked,
-the linter then stops on the next build.
+Xcode blocks internet access for build plugins, so a build uses the last saved answer about
+your key. In an app project, activation adds a license check to each Xcode scheme that builds
+a target with the linter. Xcode runs the check before each build. If your key is revoked, the
+linter then stops on the next build.
 
-Do this once for each scheme in an app project:
+After you activate:
+
+- Close and reopen the project in Xcode.
+- Commit the shared schemes so that your team gets the check.
+- Activate again if you add a scheme or update from a version without this check.
+
+Activation doesn't add the check to a Swift package that you open without an app project.
+
+If activation can't edit a scheme, add the check yourself:
 
 1. In Xcode, choose **Product > Scheme > Edit Scheme**.
 2. Expand **Build** and select **Pre-actions**.
@@ -79,7 +88,7 @@ if [ -x "$RUNNER" ]; then "$RUNNER" check-license --package-path "$PROJECT_DIR";
 exit 0
 ```
 
-6. Select **Shared** in the scheme editor, then commit the scheme so that your team gets the check.
+6. Select **Shared** in the scheme editor.
 
 Your app still builds when the key is revoked. The linter shows a warning and reports no
 issues. If the check can't reach the server, the linter uses the last saved answer. If you
