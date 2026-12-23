@@ -62,6 +62,14 @@ struct A11yInspectXCodeLinterPlugin: BuildToolPlugin {
             .filter { FileManager.default.fileExists(atPath: $0.path) }
     }
 
+    /// `project.pbxproj`, so the lint reruns after a build setting changes.
+    fileprivate func projectSettingsFiles(in directory: URL) -> [URL] {
+        ((try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)) ?? [])
+            .filter { $0.pathExtension == "xcodeproj" }
+            .map { $0.appending(path: "project.pbxproj") }
+            .filter { FileManager.default.fileExists(atPath: $0.path) }
+    }
+
     private func findInfoPlist(in directory: URL) -> URL? {
         let fm = FileManager.default
         guard let enumerator = fm.enumerator(
@@ -117,6 +125,13 @@ extension A11yInspectXCodeLinterPlugin: XcodeBuildToolPlugin {
         var arguments = ["lint", "--output-format", "xcode", "--output-directory", outputDirectory.path, "--fail-on-error"]
         var inputFiles = target.inputFiles.filter { $0.url.pathExtension == "swift" }.map(\.url)
         inputFiles += licenseInputFiles(in: context.xcodeProject.directoryURL)
+
+        // The project's settings decide the language of the built app (BB40105).
+        arguments += [
+            "--xcode-project-directory", context.xcodeProject.directoryURL.path,
+            "--xcode-target", target.displayName
+        ]
+        inputFiles += projectSettingsFiles(in: context.xcodeProject.directoryURL)
 
         if let plistURL = findInfoPlist(in: context.xcodeProject.directoryURL) {
             arguments += ["--plist", plistURL.path]
