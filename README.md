@@ -8,14 +8,14 @@ In Xcode: **File > Add Package Dependencies…** and enter:
 
     https://github.com/BarrierBreak/A11yLinter-iOS-SPM
 
-**App project (.xcodeproj):** Pick version `1.2.9` or later, then add
+**App project (.xcodeproj):** Pick version `1.3.0` or later, then add
 **A11yInspectXCodeLinterPlugin** under your app target's **Build Phases > Run Build Tool Plug-ins**.
 
 **Swift package (Package.swift):**
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM", from: "1.2.9")
+    .package(url: "https://github.com/BarrierBreak/A11yLinter-iOS-SPM", from: "1.3.0")
 ],
 targets: [
     .target(
@@ -58,6 +58,52 @@ app target in Xcode, and to each local package's targets in its `Package.swift`.
    time to pick up updated issue details from your A11yInspect account.
 
 3. Build. Until the key is activated, the linter shows a warning and reports nothing.
+
+## Approve the plugin in Xcode
+
+The linter runs as a build plugin, so Xcode asks you to approve it before the first build.
+This is a security check in Xcode that applies to build plugins from any Swift package. Until
+you approve the plugin, the build fails.
+
+1. Build your project (**Command-B**).
+2. When Xcode asks about **A11yInspectXCodeLinterPlugin**, select **Trust & Enable**.
+3. Build again.
+
+Xcode saves the approval on your Mac, so each person on your team approves the plugin on
+their own Mac.
+
+### When you update the linter
+
+Each approval covers one version of the linter, so Xcode asks you to approve the plugin again
+after an update:
+
+1. Build your project (**Command-B**).
+2. When Xcode says that the plugin recently changed, select **Trust & Enable**.
+3. Build again.
+
+To keep your team on one version, commit your project's `Package.resolved` file. The version
+then changes only when someone updates the package.
+
+### If Xcode doesn't ask
+
+If the build fails and Xcode shows no prompt:
+
+1. Open the Issue navigator (**Command-5**).
+2. Select the error about **A11yInspectXCodeLinterPlugin**. Xcode then shows the prompt.
+3. Select **Trust & Enable**, then build again.
+
+### On a build server (CI)
+
+Nobody can answer the prompt on a build server. Add `-skipPackagePluginValidation` to your
+`xcodebuild` command:
+
+```sh
+xcodebuild build -project MyApp.xcodeproj -scheme MyApp -skipPackagePluginValidation
+```
+
+This option skips the approval check for every package plugin in the build, so use it only on
+build servers where you trust all the packages. `swift build` doesn't show this prompt and
+doesn't need the option.
 
 ## Stop the linter when a key is revoked
 
